@@ -26,7 +26,7 @@ const { title, description, intro = false, share } = Astro.props;
 /* THE SITE'S OWN CARD IS THE FALLBACK, and the homepage is what it is for. */
 const SHARE = share ?? {
   path: 'og/share.jpg',
-  alt: 'Ugam Khetani — Composer, Producer, Sound Designer',
+  alt: 'The homepage of ugamkhetani.com — the name UGAM KHETANI across a mosaic of stills from the work',
 };
 
 
@@ -51,11 +51,34 @@ const SHARE = share ?? {
         tile one of the mosaic, and sent people a random still with no name
         on it.
 
-        THE HOMEPAGE'S CARD IS NOT ONE OF THE SITE'S OWN IMAGES,
-        deliberately. public/og/ is served untouched: Astro never optimises
-        it, no page references it, and changing it cannot change a single
-        pixel of the site. Swap the file, keep the name, and the homepage's
-        link preview updates.
+        THE HOMEPAGE'S CARD IS THE HOMEPAGE, from 2026-12-17 on Ugam's
+        instruction. It was a studio photograph of the composer until then,
+        which answered "who is this" and never "what is this" — so a link to
+        the site showed a portrait and not the work. It is now a screenshot
+        of this page's own hero: the name over the mosaic, which is what a
+        visitor meets anyway. The photograph is still in history at
+        `git show 846a489:public/og/share.jpg`.
+
+        public/og/ IS SERVED UNTOUCHED either way: Astro never optimises it,
+        no page references it, and changing it cannot change a single pixel
+        of the site. Swap the file, keep the name, and the homepage's link
+        preview updates.
+
+        IT IS A FROZEN FILE AND THE PAGE IS NOT, which is the cost. A
+        screenshot needs a browser, and there is no browser in this repo or
+        in CI, so this cannot be a build step the way the work cards are.
+        RE-SHOOT IT when the hero's type, the mosaic cast or the display
+        font changes, or the card quietly stops agreeing with the site.
+        The recipe, so the next one matches this one: load the built site
+        (not the dev server — its toolbar is in the shot), pre-set
+        sessionStorage `uk-intro` so the opening sequence is already over,
+        a 1440x900 window at device scale 2, wait for all thirty bed tiles
+        to load and the page to settle, capture, then take the middle
+        1.905:1 band — 144px off the top and bottom at CSS size, which is
+        exactly the nav row and the running head — and scale that to
+        1200x630 as JPEG at quality 86. Scroll must be at 0: the bed is
+        graded brighter up here (--lift, see index.astro) and the card
+        should carry the brightness the hero actually has.
 
         A WORK PAGE SENDS ITS OWN STILL INSTEAD, from 2026-11-25 on Ugam's
         instruction. Sharing /work/kaalakund used to show a portrait of the

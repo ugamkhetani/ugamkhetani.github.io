@@ -7,14 +7,16 @@ import sharp from 'sharp';
  * A SHARE CARD PER WORK, BUILT FROM THAT WORK'S FIRST STILL.
  *
  * Until this existed every page on the site shared the same picture — the
- * studio photograph in public/og/share.jpg. That is right for the homepage
- * and wrong for a work: sending someone /work/kaalakund showed them a
- * portrait of the composer rather than the film.
+ * studio photograph that was then in public/og/share.jpg. That was right for
+ * the homepage and wrong for a work: sending someone /work/kaalakund showed
+ * them a portrait of the composer rather than the film.
  *
- * THE HOMEPAGE STILL USES THE PHOTOGRAPH. It is the one card with no still
- * to derive it from, it is a deliberate choice, and public/og/share.jpg is
- * untouched by this file. Base.astro falls back to it for any page that does
- * not pass a card of its own.
+ * THE HOMEPAGE'S CARD IS STILL NOT BUILT HERE, and public/og/share.jpg is
+ * untouched by this file. Since 2026-12-17 that file is a screenshot of the
+ * homepage's own hero rather than the photograph — committed, not generated,
+ * because a screenshot needs a browser and CI has none. Base.astro holds that
+ * argument and the recipe for re-shooting it, and falls back to the file for
+ * any page that does not pass a card of its own.
  *
  * THE FIRST STILL, which is images[0] on the work page — the same frame the
  * page opens on, so the card and the page agree. No work names `frames:` in
