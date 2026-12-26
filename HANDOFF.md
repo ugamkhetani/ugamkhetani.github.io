@@ -1,8 +1,20 @@
 # Handoff — Ugam Khetani portfolio
 
-A static Astro site. **Seventeen works, 21 pages** — the home page, seventeen
-work pages and three redirect stubs. Every project is one markdown file; every
-image is a file in a folder. No CMS, no database.
+A static Astro site, **live at <https://ugamkhetani.com>**. **Eighteen works,
+22 HTML files** — the home page, eighteen work pages and three redirect
+stubs. Every project is one markdown file; every image is a file in a folder.
+No CMS, no database. Pushing to `main` publishes it; §8 is the whole of that.
+
+<- RECOUNTED 2026-12-26, AND EVERY FIGURE IN THAT LINE HAD MOVED. Much of
+  this file was written against a sixteen- or seventeen-work site with a
+  preview library in it. **§1, §2, §4, §7 and §8 were remeasured today and
+  are the ones to trust; where an older line disagrees with them, they win.**
+
+  THE OLD NUMBERS WERE LEFT ALONE ON PURPOSE wherever they are a record of a
+  run that happened — "verified across all sixteen built pages" is true of
+  that run and would become a false claim if it were renumbered. Only
+  forward-looking statements were brought up to date. Re-run a check before
+  relying on one for the eighteenth work.
 
 <- THE DRAFT LIBRARY IS GONE, 2026-10-06. `src/pages/preview/` held 72 working
   drawings and was excluded from the build by an integration in
@@ -92,22 +104,26 @@ Paste this:
 > HANDOFF.md §6 before debugging anything; those traps are all real and most of
 > them cost hours.
 >
-> Where we left off (2026-10-05): nothing is half-applied. The home page, the
-> mosaic bed, the loading screen and the **seventeen** work pages are live.
+> Where we left off (2026-12-26): nothing is half-applied and the working
+> tree is clean. The home page, the mosaic bed, the opening and the
+> **eighteen** work pages are live at <https://ugamkhetani.com>, published
+> from `main` by GitHub Actions — I push, it deploys, there is no other step.
 > Everything applied to the home page in late September, and the three things
 > applied to the work pages on 5 October, are in §5 — each was chosen from
 > drafts and each one is measured, so please don't re-derive them.
 >
-> The last stretch was the STILLS section, drafted across eight briefs. I took
-> one: **the cut-strip layout from `ab-fc3` is live on every work page**, the
-> stills section is gone from the two single-frame works, and Book My Yamraj's
-> episode covers can now be set by dropping files into
-> `src/media/works/book-my-yamraj/covers/` named after the episode — all three
-> written up in §5. **The other 51 stills drafts are kept to compare against
-> and none of them is a proposal**; `/preview` lists all 57 with notes.
+> The last four changes, newest first: the homepage's **link preview is now a
+> screenshot of its own hero** instead of a studio photograph; on a phone the
+> **stills advance on the card in the middle of the screen** rather than on
+> its half-visible neighbour; Diwali Ke Shor Mein gained a fourth festival and
+> a rewritten description; and the mosaic bed went back to its 22 September
+> arrangement with **all thirty cells named** in `src/lib/bed.ts`, so the bed
+> no longer follows the score. Each is written up in the file it changed.
 >
-> **There is no open proposal in the library.** Everything in `src/pages/preview/`
-> is either applied, a comparator or a record — §7 says which is which.
+> **`src/pages/preview/` does not exist, and that is normal.** It gets built
+> when there are options to judge and deleted the same day, and none of it is
+> ever committed — the note at the head of HANDOFF has the habit, and the two
+> things a draft may not do, both of which cost an afternoon.
 >
 > Everything in §7 marked "Settled" is decided — including two things that look
 > like unfixed problems and are not, so please don't re-raise them. §7 also
@@ -124,19 +140,25 @@ built as pages under `src/pages/preview/` so options can be judged in the real
 browser rather than described. **Build every option there and apply nothing
 without a word from Ugam.**
 
-**The folder is a KEPT library, and it is cut down rather than added to
-indefinitely.** It has been culled **three times** on Ugam's explicit
-instruction — 71 pages on 2026-09-05, 167 more on 2026-09-27 and 73 more on
-2026-10-04 — and it now holds 57 drafts, nearly all of them the stills rounds
-built after that last cull. **Do not delete any of it without asking him
-first.** All three culls came as "keep these, discard the rest", and each time
-the instruction named what to keep. Everything removed is in git; §7 has the
-recovery commits.
+**THE FOLDER WAS A KEPT LIBRARY AND IS NOT ONE ANY MORE — the habit changed
+on 2026-10-06 and has held through two rounds since.** It used to be built up
+and culled on instruction: 71 pages gone on 2026-09-05, 167 more on
+2026-09-27, 73 more on 2026-10-04, everything removed recoverable from git
+(§7 has those commits). Since the repository went public the folder is built
+for a decision and **deleted the same day, uncommitted and unrecoverable** —
+Ugam is told that each time and has chosen it each time. **Still ask before
+deleting**, every round so far has been his call and not an assumption.
 
-**AND A CULLED DRAFT'S NAME CAN BE REUSED LATER, which has already happened
-twice.** `ab-fs1` and `ab-live` both name a file that exists today and a
-different file in the comments that refer to them. See the trap in §6 before
-following any `ab-*` pointer in the source.
+What survives a round is the applied change and the argument written into the
+file it changed. Three rounds are on the record: the stills briefs of October
+(`ab-fc3` applied), the eleven bed drafts of 27 November (`ab-bed5` applied),
+and the four rail drafts the same afternoon (`ab-rail2` applied).
+
+**AND A DELETED DRAFT'S NAME CAN BE REUSED LATER, which has already happened
+twice.** `ab-fs1` and `ab-live` each name one file in history and a different
+file in the comments that refer to them. See the trap in §6 before following
+any `ab-*` pointer in the source — **every one of them is now provenance and
+not a place to look.**
 
 ---
 
@@ -148,7 +170,11 @@ npm run dev -- --port 4323
 ```
 
 Then <http://localhost:4323>. Port 4323 is deliberate — 4321 belongs to
-another project of Ugam's that is often running.
+another project of Ugam's that is often running. **A bare `npm run dev`
+serves 4327**, not 4321 and not 4323: `astro.config.mjs` sets
+`port: Number(process.env.PORT) || 4327`, and the `--port` above overrides
+it. Either way the host is pinned to `127.0.0.1` on purpose — the reason is
+in that config and it is a real trap, not tidiness.
 
 ```bash
 npm run build && npm run preview
@@ -156,6 +182,19 @@ npm run build && npm run preview
 
 A failing build names the file and line. That is deliberate: a broken build is
 safer than a broken page.
+
+**`npm run check` is the other gate** — `astro check`, which type-checks the
+`.astro` files as well as the `.ts`. It reads **0 errors, 0 warnings, 14
+hints** today; treat any error as a thing to fix before committing, and don't
+chase the hints, they have been there throughout.
+
+**Build it the way CI does when a change touches `<head>`.** Locally `site`
+is unset, so the canonical link and every `og:` tag are simply absent and a
+change to them cannot be seen:
+
+```bash
+SITE_URL=https://ugamkhetani.com npm run build
+```
 
 ---
 
@@ -177,40 +216,71 @@ something to frame it, the frame wants something inside it.
 
 ## 4 · Architecture — where things live
 
+**Every file below exists — checked against `find src -type f` on
+2026-12-26, in both directions.** The table used to name five files that had
+been deleted (`pages/contents.astro`, `components/Frame.astro`,
+`RunHead.astro`, `Overlay.astro`, `lib/_pv-mosaic.ts`) and to omit sixteen of
+the thirty-one that are live — `index.astro` and `[slug].astro` among them.
+Nothing in `src/` is unimported: every module here is reached from
+`index.astro`, `work/[slug].astro` or `main.ts`.
+
 | File | Does |
 | --- | --- |
-| `src/data/composition.ts` | **The homepage, written as a score.** Column, span, offset, pause. Scroll order *and* catalogue numbering derive from it. |
-| `src/data/contact.ts` | Every question, field, address and link on `/contact`. |
-| `src/data/about.ts` | Every word on `/about`. |
-| `src/content/works/*.md` | One file per project. Frontmatter validated by `src/content.config.ts`. |
-| `src/pages/contents.astro` | **The catalogue read as names** — the roll, its cards and its reading line. |
-| `src/components/ContactForm.astro` | The whole enquiry page: questions, pills, send, footer. |
-| `src/components/Frame.astro` | A homepage thumbnail — stacked stills, crossfade, metadata. |
-| `src/components/RunHead.astro` | The four bracketed nav labels. **Hidden on `/` and on work pages** — both hide it and mount `OpNav` instead. |
-| `src/components/OpNav.astro` | The site menu: Ugam Khetani · Works · About · Contact. Takes `base` — empty on the one-page home, `"/"` on work pages so its anchors resolve. |
-| `src/components/Opening.astro` | The loading screen: the Academy countdown, 3 · 2 · 1. |
-| `src/lib/bed.ts` | **The mosaic bed's cast, frame crops and per-tile grade.** Imported by `index.astro` and by the mosaic drafts, so the two cannot drift. |
+| `astro.config.mjs` | `site` and `base` from the environment, the two build integrations, the three redirects, and the dev server pinned to `127.0.0.1:4327`. Read the comments before changing any of it. |
+| `src/layouts/Base.astro` | **Every page's `<head>`** — title, description, theme colour, the whole Open Graph block, the canonical link, the opening-sequence gate, the router. Holds the homepage share card's argument and the recipe for re-shooting it. |
+| `src/pages/index.astro` | **The whole home page**, and by some distance the largest file in the project: the mosaic bed, the aperture, the opening, Selected Works, About and Contact as movements of one page. |
+| `src/pages/work/[slug].astro` | **One route, eighteen pages.** Five opening types, the 760px measure, credits, recognition, score, stills, watch link. A change here is a change to every work. |
+| `src/content.config.ts` | The work schema. A typo in any markdown file fails the build with a readable message instead of quietly breaking a page. |
+| `src/content/works/*.md` | One file per project — eighteen of them. The filename is the URL. |
+| `src/data/composition.ts` | **The homepage, written as a score.** Column, span, offset, pause. Scroll order *and* catalogue numbering derive from it. The mosaic bed used to as well and no longer does — see `bed.ts`. |
+| `src/data/about.ts` | Every word of the About movement, and `PORTRAIT`, still empty. |
+| `src/data/contact.ts` | Every question, field, address and link in the Contact movement, and `CALL_URL`, still empty. |
+| `src/lib/bed.ts` | **The mosaic bed: all thirty cells named, by work and by frame.** Since 2026-11-27 the bed is pinned rather than derived, so adding a work no longer re-casts the background. The header carries what that costs and what it buys. |
 | `src/lib/frames.ts` | Every frame in a work's folder, in filename order — and `FRAME_CROP`, where the crop window sits for files with burned-in letterbox. |
-| `src/lib/cards.ts` | **How big an upright work is in the Selected Works conveyor.** One family of scales; `index.astro` names which. Read by the five `works-size-*` drafts too. |
+| `src/lib/cards.ts` | **How big an upright work is in the Selected Works conveyor.** One family of scales; `index.astro` names which. E · Draw is applied. |
+| `src/lib/wkinfo.ts` | **The four facts a work answers on hover** — format, platform, role, year. Every work writes its own rows in markdown, so the derivation inside it is only a fallback. |
 | `src/lib/awards.ts` | Parses the `awards:` field into citation + awarding body. |
-| `src/lib/wkinfo.ts` | **The four facts a work answers on hover** — format, platform, role, year. Live code since 2026-09-29; read by `index.astro` and `wkset.ts`. All seventeen works now write their own rows in markdown, so the derivation inside it is only a fallback. |
-| `src/lib/_pv-mosaic.ts` | Preview-only: the measured cell map, rankings and draft placements. Nothing on the real site imports it. |
-| `src/components/Overlay.astro` | The overlay shell. Only Contents uses it now. |
-| `src/scripts/main.ts` | Boot: reveal, frames, cursor, media bus, facades, overlays, header, home. |
-| `src/scripts/frames.ts` | Pointer scrubbing on the homepage thumbnails. |
+| `src/lib/assets.ts` | Films, posters and audio under `public/media/works/<slug>/`. A work that lists no films gets every MP4 in its folder, in filename order. |
+| `src/lib/watch.ts` | The watch control's two per-work numbers — how dark its wash must be, and whether it sits off the foot of the frame. Readings of photographs, which is why they are a table and not a rule. |
+| `src/lib/href.ts` | **Internal links that survive being served from a subpath.** Astro prefixes the assets it generates and never looks inside an `href` you typed, so without this every link 404s under `/<repo>/` while every image loads. |
+| `src/lib/displayFont.ts` | Emits the `@font-face` block only for Neue Haas files that are actually in `public/fonts/`. None are, so nothing is requested and the stack falls to Helvetica Neue. |
+| `src/components/Opening.astro` | The loading screen: the Academy countdown, 3 · 2 · 1. Runs once per session, gated on `sessionStorage['uk-intro']`. |
+| `src/components/OpNav.astro` | The site menu: Ugam Khetani · Works · About · Contact. Takes `base` — empty on the one-page home, `"/"` on work pages so its anchors resolve. |
+| `src/components/Still.astro` | The image stack with no chrome — the window only, the furniture left to the page. Wire-compatible with the real scrubbing. |
+| `src/components/ContactForm.astro` | The whole enquiry movement: questions, pills, send. Composes an email and hands it to the mail app; nothing is sent or stored by the site. |
+| `src/components/FilmPlayer.astro` | An MP4 in the page, poster and all. Fourteen slots are waiting on files. |
+| `src/components/VideoFacade.astro` | YouTube, Vimeo or Instagram as a still until someone presses play. Nothing third-party loads before that. |
+| `src/components/AudioPlayer.astro` | Cover art and the player, for works that open on audio. |
+| `src/components/WatchMark.astro` | The outside link on an opening frame — the mark, the two tiers, the arrow and its solved scrim alpha. |
+| `src/components/NextWork.astro` | The foot of a work page: the next work in catalogue order. |
+| `src/components/Colophon.astro` | The footer rule, the year and the mail link. |
+| `src/scripts/main.ts` | Boot: reveal, frames, cursor, media bus, facades, header, home. |
+| `src/scripts/frames.ts` | **The stills.** Pointer scrubbing on a desktop; on touch, the card nearest the middle of the screen advances itself. The two branches are separate functions and the touch one excludes the bed. |
 | `src/scripts/cursor.ts` | The pointer trail, and what it is clipped by. |
 | `src/styles/tokens.css` | Every colour, size, duration. Nothing outside it invents one. |
+| `src/styles/base.css` | Reset, type stack, the shared primitives the pages build on. |
 | `scripts/ogCards.mjs` | **The link-preview card for each work**, built from that work's first still at build time into `dist/og/work/<slug>.jpg`. Registered as an Astro integration in `astro.config.mjs`. The homepage's card is the committed file `public/og/share.jpg` — a screenshot of the homepage's own hero since 2026-12-17, a studio photograph before that — and this never touches it. `Base.astro` carries the recipe for re-shooting it. |
+| `.github/workflows/deploy.yml` | Build and publish to GitHub Pages on every push to `main`. Names no domain on purpose — §8. |
 
-**Pages:** `/` · `/work/<slug>` x17, plus whatever is under `/preview/`.
-**`astro build` reports 76 pages and ships 21 HTML files** — the home page,
-seventeen work pages, and three redirect stubs for the retired `/about`,
-`/contact` and `/contents` URLs. The other 58 are the preview library (57
-drafts and its index), which is built and then withheld from the published
-output by the `without-preview` integration. Recounted 2026-10-05.
+**Pages:** `/` and `/work/<slug>` x18. `src/pages/` holds exactly
+`index.astro` and `work/`, nothing else.
+**`astro build` reports 19 pages and ships 22 HTML files** — the home page,
+eighteen work pages, and three redirect stubs for the retired `/about`,
+`/contact` and `/contents` URLs, which Astro emits from the `redirects` map
+rather than from files. **1,143 files in `dist` in all.** Recounted
+2026-12-26.
 
-**Overlays:** none. All three outgrew them — Contents was the last, and
-`Overlay.astro` plus the `overlay` branch in `RunHead.astro` are now unused.
+<- IT USED TO READ "76 pages and 21 HTML files". The 76 were the preview
+  library being built and then withheld by the `without-preview`
+  integration. **That integration is still in the config and still runs** —
+  it reports `0 entries removed` with no folder to clear. It was taken out
+  once in October and had to come back five days later; leave it alone.
+
+**Overlays:** none, and the machinery is gone rather than idle. All three
+outgrew them — Contents was the last — and `Overlay.astro`, `RunHead.astro`,
+`Frame.astro` and `CreditBlock.astro` have since been deleted. An older note
+in §7 calls three of them "mounted by nothing"; they are now in history, not
+in the tree.
 
 **The home page is one page.** It carries the opening, the menu, the mosaic
 bed, the aperture mat and every movement — `#top`, `#works`, `#about`,
@@ -325,6 +395,10 @@ markup and the `grouped`/`ordered` data that existed only to feed it, along
 with four imports. **`Overlay.astro` is now dead code** — kept, not deleted,
 because it is the only thing that would have to be rewritten to put a view
 back in an overlay. `initOverlays()` in `main.ts` simply finds nothing.
+
+<- BOTH FILES ARE GONE NOW, and so is `initOverlays()`. `Overlay.astro` and
+  `RunHead.astro` were deleted later; this paragraph is the record of the
+  decision, not a description of the tree. Don't go looking for them — §4.
 
 **Catalogue numbers are derived, never stored.** `numberFor()` reads position
 in `composition.ts`. Reordering renumbers the index, every project eyebrow and
@@ -599,8 +673,10 @@ four, so eleven of sixteen works were losing a credit — `client` on three,
 `studio` on six, and `with` on Taskaree and Special Ops, both of which name
 Advait Nemlekar as co-composer and credited him nowhere. It is driven off an
 ordered list now, so a key added to `content.config.ts` cannot be forgotten
-here. `CreditBlock.astro` had the complete map all along and is mounted by
+here. `CreditBlock.astro` had the complete map all along and was mounted by
 nothing.
+
+<- AND HAS SINCE BEEN DELETED. The map lives in `[slug].astro`. §4.
 
 **`/about` and `/contact` are sections, not pages.** Both were duplicates once
 the home page took them on as movements. The pages are deleted and the URLs
@@ -1854,26 +1930,27 @@ days.
 ## 7 · State of play
 
 ### What the site is, as of now
-Recounted 2026-10-05. **`astro build` reports 76 pages and ships 21 HTML
-files.** The gap is the preview library: 57 drafts plus its index are built
-and then dropped from the published output by the `without-preview`
-integration, which says so on its own line — `draft library not published —
-58 entries removed from the output`. What ships is **the home page, seventeen
-work pages, and three redirect stubs** for `/about`, `/contact` and
-`/contents`.
+Recounted 2026-12-26. **`astro build` reports 19 pages and ships 22 HTML
+files**, and `dist` holds **1,143 files** in all. What ships is **the home
+page, eighteen work pages, and three redirect stubs** for `/about`,
+`/contact` and `/contents`. Nothing is withheld from the output any more:
+`without-preview` still runs and still says so — `draft library not
+published — 0 entries removed from the output` — because there is no folder
+for it to clear.
 
-<- SEVENTEEN WORKS NOW, NOT SIXTEEN. Ira was added 2026-09-30. Anything in
-  this file that says sixteen predates it; `src/lib/wkset.ts` has the recount.
-  **The "sixteen"s in §5 are deliberately LEFT ALONE**, because they are
-  records of what was measured — "verified across all sixteen built pages" is
-  true of the run that happened and would become a false claim if renumbered.
-  Only forward-looking statements were updated. Re-run a check before relying
-  on it for the seventeenth.
+<- EIGHTEEN WORKS NOW. Ira was added 2026-09-30 (`3c0cd89`) and Kaalakund on
+  2026-11-07 (`fc71c12`); anything here saying sixteen or seventeen predates
+  one of them.
+  **The older counts in §5 are deliberately LEFT ALONE**, because they are
+  records of what was measured — "verified across all sixteen built pages"
+  is true of the run that happened and would become a false claim if
+  renumbered. Only forward-looking statements were updated. Re-run a check
+  before relying on it for the eighteenth.
 
 <- AND CONTENTS IS NO LONGER A PAGE. `/contents` is a redirect stub to `/`,
   not the end-credit roll — removed 2026-09-07 for want of use, and in git
-  history if it is ever wanted. `src/pages/` holds exactly `index.astro`,
-  `preview/` and `work/`.
+  history if it is ever wanted. `src/pages/` holds exactly `index.astro`
+  and `work/`.
 
 The home page is **one page**: the Academy-countdown opening, the `OpNav`
 menu, a fixed mosaic bed of the catalogue behind everything, the aperture mat,
@@ -1881,39 +1958,73 @@ and every movement as a section of it. `/about` and `/contact` are movements of
 it and no longer exist separately; their URLs redirect to `/#about` and
 `/#contact`.
 
+**The mosaic bed no longer follows the score.** Since 2026-11-27 all thirty
+cells are named by work and frame in `src/lib/bed.ts` — 16 works, 30 distinct
+frames. The cost is that Kaalakund and Ira are not in the background and a
+new work will not appear there on its own; the benefit is that adding one
+cannot silently re-cast it. That file's header carries the whole argument,
+including the three adjacency pairs that are frozen at four columns.
+
 Work pages sit on **one 760px measure** — head, quote and every block on the
 same narrow column, so the page has exactly two vertical edges. They mount the
 same menu with `base="/"`. They came from the "Ghost" draft but no longer carry
 its folios. They now render **every credit the schema allows**, not just
 director and artist.
 
+**The stills behave differently on the two inputs, deliberately.** On a
+pointer, travel across a frame cuts between that work's stills. On touch
+there is no hover, so the card nearest the middle of the screen advances
+itself every 1.6s and stops when it moves away; the bed is excluded from that
+by a semantic test, not a class name, or its thirty fixed tiles would win
+every time. Both branches are in `src/scripts/frames.ts` with the
+measurements.
+
 ### Supplied and working
-**All seventeen works have real stills — 128 frames.** Counted 2026-10-05:
+**All eighteen works have real stills — 144 frames.** Counted 2026-12-26:
 ten each for Broken Reflections, Dinshaw's, Diwali Ke Shor Mein and Mumbai
 Standard Time, down to **one each for Mere Ho and Ve Maahi**, which is why
 those two have no stills section (see §5). Every work has a markdown file and
-a media folder; 17 and 17, nothing orphaned.
+a media folder; 18 and 18, nothing orphaned.
+
+**Every page has its own link-preview card.** A work's is built from its
+first still at build time by `scripts/ogCards.mjs`; the homepage's is the
+committed `public/og/share.jpg`, a screenshot of its own hero since
+2026-12-17. All are 1200x630 JPEG.
+
+<- A PLATFORM'S CACHE IS NOT THE SITE'S. LinkedIn in particular holds an old
+  preview until the URL is re-scraped through its Post Inspector, which only
+  Ugam can do. Between 7 and 25 November every page served the studio
+  photograph, so any entry saved in that window still shows it however
+  correct the site is now. Checked 2026-11-27: all eighteen work pages
+  declare their own card, every one returns 200 / image/jpeg / 1200x630, and
+  none is byte-equal to the site card.
 
 ### Outstanding — things only Ugam can provide
+Re-checked 2026-12-26; all five are still open.
 1. **Neue Haas Grotesk Display** — licensed. Drop three `.woff2` into
-   `public/fonts/` and they self-activate. Currently falling back to Helvetica
-   Neue, so any "set in Neue Haas" colophon line would be false today. The
-   countdown's aim figures and its per-frame dim were both read against the
-   fallback; the aims are positions in a photograph and the dims are properties
-   of the photograph, so a font swap disturbs neither.
+   `public/fonts/` and they self-activate; the folder does not exist today.
+   Currently falling back to Helvetica Neue, so any "set in Neue Haas"
+   colophon line would be false. The countdown's aim figures and its
+   per-frame dim were both read against the fallback; the aims are positions
+   in a photograph and the dims are properties of the photograph, so a font
+   swap disturbs neither. **It would, though, change the homepage share
+   card**, which is a frozen screenshot of type — re-shoot it, recipe in
+   `Base.astro`.
 2. **Fourteen MP4s** — 4 Dinshaw's, 6 Book My Yamraj, 4 Aladdin. Players are
    built and show a still with an external link until the file appears.
-3. **A portrait for `/about`** — `PORTRAIT` in `about.ts` is empty. The About
+   `find src public -name '*.mp4'` returns nothing today.
+3. **A portrait for `/about`** — `PORTRAIT` in `about.ts` is `''`. The About
    material now lives only on the home page's `#about` section.
-4. **A booking link** — `CALL_URL` in `contact.ts` is empty.
+4. **A booking link** — `CALL_URL` in `contact.ts` is `''`.
 5. **Audio excerpts** — optional; the player is built and waiting.
 
-### There is a preview index at `/preview`
+### HISTORY · There was a preview index at `/preview`
 
 <- THERE IS NO PREVIEW INDEX, AND NO FOLDER FOR IT TO LIST. **Everything in
-  this section is history.** The folder was emptied on 2026-10-06, refilled
-  with eleven bed drafts on 2026-11-27 and emptied again the same day; see the
-  note at the head of this file. Nothing below describes anything that exists.
+  this section is history.** The folder was emptied on 2026-10-06, then
+  refilled and emptied twice on 2026-11-27 — eleven bed drafts in the
+  morning, four rail drafts in the afternoon; see the note at the head of
+  this file. Nothing below describes anything that exists.
 
   WORTH KEEPING ANYWAY, because the next library will want it: the index that
   used to be here globbed the folder, which is why its LISTING could not go
@@ -1947,7 +2058,7 @@ print('no entry:',sorted(f-n) or 'none'); print('no file :',sorted(n-f) or 'none
 `index.astro` itself while filtering the folder by filename, which is how it
 was lost and restored in `b4390c4`.
 
-### The library has been culled three times, every time on Ugam's instruction
+### HISTORY · The library was culled three times, every time on Ugam's instruction
 
 **2026-09-05 — 71 pages**, plus the 10 shared `_pv-*` components and
 `_pv-mosaic.ts`. Recover a single draft with
@@ -1996,7 +2107,14 @@ once per session. `Opening.astro` now carries the console recipe that replaces i
 including how to hold a single count still given the animations drop off the
 timeline when they finish.
 
-### Awaiting a decision
+### HISTORY · What was awaiting a decision
+
+<- NOTHING BELOW IS PENDING, and every draft it names is gone. Two genuine
+  questions survive the folder and are marked **STILL OPEN** where they
+  appear: the order of a work page's sections, and which credit treatment
+  the route should carry. Neither has been raised since October and neither
+  should be started without Ugam asking. Everything else here is a record of
+  how something was chosen.
 
 **52 stills drafts from 2026-10-04 and 2026-10-05, across EIGHT briefs, one of
 them applied.** Each brief was fresh rather than a refinement of the last, so
@@ -2055,7 +2173,7 @@ drafts were culled.
 - **The opening film's width on work pages: D · Inset is APPLIED** — 1050x590
   at 1280x800 against a 760px measure. The five drafts it was chosen from were
   deleted on Ugam's instruction; they are in the history.
-- **The order of a work page's sections — DRAFTS GONE, question open.** Three
+- **The order of a work page's sections — STILL OPEN, drafts gone.** Three
   drafts existed on Aasha at `/preview/aasha-order-a|b|c` and were culled on
   2026-09-27; they are at `d312fef`. All three put the **credits straight after
   the film window, with the score following**. As it stands the one block of
@@ -2073,7 +2191,8 @@ drafts were culled.
   The 42 label and layout drafts that were here before were deleted on Ugam's
   instruction; they are in the history.
 - **A more minimal, more editorial work page: D · Colophon is APPLIED** to
-  every work page, seventeen of them now. The nine drafts were at `/preview/aasha-edit-a..i` and were culled
+  every work page, eighteen of them now. **The other five treatments are
+  STILL OPEN** in the sense that none was ever ruled out; none is proposed. The nine drafts were at `/preview/aasha-edit-a..i` and were culled
   on 2026-09-27; they are at `d312fef`. The other eight dropped the "The work",
   "The score" and "Credits" headings and kept only **Stills**, redesigned the
   credits, and lifted the watch link out of the credits into its own section:
@@ -2088,7 +2207,7 @@ drafts were culled.
   | F · Gutter | labels right, values left, gutter at 38% | above, on the same axis |
 
   **Nothing applied.** Note the headings and credits are shared by **every**
-  work page — one route, seventeen pages — so whichever is taken should go to
+  work page — one route, eighteen pages — so whichever is taken should go to
   the whole route unless Ugam wants Aasha treated on its own.
 
 ### Settled on 2026-09-05 — do NOT re-raise these
@@ -2125,38 +2244,46 @@ are written down.
   `COUNTDOWN`. Ugam has seen this and wants it left as it is.
 
 ### Housekeeping
-**This IS a git repository** — `main`, 367 commits at the end of 2026-10-05,
-working tree clean. (A commit count is the one figure here guaranteed to be
-stale by the next commit; `git rev-list --count HEAD` is the check.) `node_modules`, `dist`, `.astro` and
-`.DS_Store` are ignored; `src/media` (**395MB** of stills) and `_originals`
-(34MB) are tracked, because they are source the site builds from and there is
-no other copy. **The largest single file is 23.8MB** —
-`src/media/works/diwali-ke-shor-mein/frames/03.png` — so nothing approaches
-GitHub's 100MB hard limit, though three Diwali frames are over 9MB and GitHub
-warns above 50MB. `.git` is **503MB**. A first clone will take a while.
+**This IS a git repository and it has a remote** —
+`https://github.com/ugamkhetani/ugamkhetani.github.io.git`, branch `main`,
+**404 commits on 2026-12-26**, working tree clean and in sync. (A commit
+count is the one figure here guaranteed to be stale by the next commit;
+`git rev-list --count HEAD` is the check.) `node_modules`, `dist`, `.astro`
+and `.DS_Store` are ignored; `src/media` is tracked, because it is source
+the site builds from and there is no other copy.
 
-← All four of those figures were remeasured 2026-10-05 and all four had moved:
-  the file previously said 279MB of stills, a 7.5MB largest file and a ~293MB
-  `.git`. They grow with every round of drafts, so treat them as a reading
-  rather than a constant — `du -sh src/media .git` is the whole check.
+Remeasured 2026-12-26, and every figure had moved again:
+
+| | 2026-10-05 | today |
+| --- | --- | --- |
+| `src/media` | 395MB | **401MB** |
+| `.git` | 503MB | **515MB** |
+| `_originals` | 34MB | **gone** — the folder holds one `.DS_Store` and is not tracked |
+| largest tracked file | 7.5MB, then 23.8MB | **23.8MB**, `src/media/works/diwali-ke-shor-mein/frames/03.png` |
+
+Nothing approaches GitHub's 100MB hard limit, though three Diwali frames are
+over 9MB and GitHub warns above 50MB. A first clone takes a while; CI checks
+out shallow (`fetch-depth: 1`) so it only costs a human.
+
+← Treat all of these as readings rather than constants — `du -sh src/media
+  .git` is the whole check.
 
 Identity is set **repo-locally only** (`Ugam Khetani <khetaniugam@gmail.com>`);
 the global git config was left untouched.
 
-Things committed but safe to delete now that history exists:
-- the six `*-backup` files at the root — snapshots from before version control.
-  Two of them are backups of `about.astro`, which no longer exists;
-- `build12.py`, `chrome12.py`, `css12.py` — dead scaffolding from an earlier
-  generator workflow. `build12.py` imports a module (`inner7`) that is not in
-  the folder, so it cannot run;
-- `Overlay.astro`, unused since Contents became a page.
+**The root is clean.** An older version of this section listed things "safe
+to delete now that history exists" — six `*-backup` files, `build12.py`,
+`chrome12.py`, `css12.py`, and `Overlay.astro`. **All of them are gone**;
+`ls` at the root shows only `HANDOFF.md`, `README.md`, `astro.config.mjs`,
+`package.json`, `package-lock.json`, `tsconfig.json`, and the `.github`,
+`public`, `scripts` and `src` folders. The same goes for the three
+components that note called "mounted by nothing" — `Overlay.astro`,
+`Frame.astro` and `CreditBlock.astro` were deleted, not left idle.
 
-**Three components are now mounted by nothing** — worth knowing before
-debugging one of them and wondering why edits do nothing. `Overlay.astro` as
-above; `Frame.astro`, superseded by `Still.astro` when the home page became one
-page, though it is kept in step with the crop change so it still works if
-revived; and `CreditBlock.astro`, which held the complete credit map that
-`[slug].astro` had been missing.
+**CI carries two deprecation warnings** and neither breaks anything. Node 20
+actions (`checkout@v4`, `configure-pages@v5`, `setup-node@v4`,
+`upload-artifact@v4`) are being forced onto Node 24, and `ubuntu-latest` is
+migrating. They have been there for every run this quarter.
 
 Also worth knowing: the project sits under `~/Desktop`, which is iCloud-synced.
 A dev server once died with an `EPERM` reading a frame mid-build — the file was
@@ -2176,14 +2303,76 @@ clear 0.48  0.47  0.29  0.29  .175  .175  0.15  0.15  0.12  0.12  .115  .115
 
 The inner columns sit inside the aperture far more (0.33–1.00 against
 0.11–0.33) but behind panels far more (0.387 against 0.13), which is why more
-than one placement is defensible. Full workings in `src/lib/_pv-mosaic.ts`.
+than one placement is defensible.
+
+<- THE WORKINGS ARE GONE AND THE RANKING IS NOW A RECORD. `src/lib/_pv-mosaic.ts`
+  held the full cell map and was deleted with the first cull on 2026-09-05;
+  it is in history. The ranking above is still worth reading as the reason
+  the strongest frames sit where they do, but the bed is **pinned** now —
+  all thirty cells are named in `src/lib/bed.ts` and nothing recomputes a
+  placement. Re-derive from the live page if you need current numbers.
+
+TWO MORE, measured on the running page and easy to be surprised by. The bed
+is graded `brightness(0.34) saturate(0.78) contrast(1.05)` — but `--lift`
+makes it **0.46 at the top of the page**, holding to scrollY 400 and
+reaching 0.34 by 1000, so the hero's background is brighter than the figure
+in the CSS suggests. And one cell names its own `k`: Bloody Bubbly's first
+frame grades to 5.2 against a ground of 9.0, so cell 15 carries `k: 1.0` to
+bring it to 10.3, between its neighbours at 7.9 and 13.6.
 
 ---
 
 ## 8 · Publishing
 
-Push to GitHub, connect to Vercel or Netlify, take the defaults — both detect
-Astro. Build `npm run build`, output `dist`. Every push republishes.
+**It is already published.** <https://ugamkhetani.com> — GitHub Pages, built
+and deployed by `.github/workflows/deploy.yml` on **every push to `main`**.
+There is no other step: no Vercel, no Netlify, no manual upload, no branch to
+merge.
+
+```bash
+git add -A && git commit -m "..." && git push
+```
+
+Then watch it land:
+
+```bash
+gh run watch "$(gh run list --limit 1 --json databaseId -q '.[0].databaseId')" --exit-status
+```
+
+A run takes a few minutes. Pages serves the new build when the `deploy` job
+finishes, and the live page can lag a cache beat behind it — a cache-busting
+query (`?x=1`) settles whether you are looking at the new one.
+
+**The domain is a repository setting, not a file in the repo.** There is no
+`public/CNAME`; `gh api repos/ugamkhetani/ugamkhetani.github.io/pages`
+reports `build_type: workflow`, `cname: ugamkhetani.com`, HTTPS enforced,
+certificate covering the apex and `www` and valid to 2027-03-06. **An older
+note in README says to add `public/CNAME` when a domain arrives — the domain
+arrived and was done through Settings instead.**
+
+**Nothing in the repository names the domain**, and that is deliberate.
+`actions/configure-pages` asks GitHub where the repository is published and
+hands back the origin and base path, which go straight into the build as
+`SITE_URL` and `BASE_PATH`. A user site, a project site under `/<repo>/` and
+a custom domain all build correctly with nothing to edit. Locally `site` is
+unset, so canonical and `og:` tags are absent rather than wrong — build with
+`SITE_URL=...` to see them (§2).
+
+**How to know a change did only what you meant.** This is the habit the
+repository is built on, and it has caught two silent regressions this
+quarter — a draft importing one function from live source rewrote the script
+hash on all nineteen pages, and a draft importing `tokens.css` did the same
+to the stylesheet. Build the previous commit and compare:
+
+```bash
+git stash push -u && SITE_URL=https://ugamkhetani.com npm run build && cp -R dist /tmp/dist-base && git stash pop
+SITE_URL=https://ugamkhetani.com npm run build && diff -rq /tmp/dist-base dist
+```
+
+Expect the file list to be identical and only the files you touched to
+differ. Compare CSS **rule sets** rather than bytes when a stylesheet moves:
+Astro inlines or links a sheet depending on what else is in the build, which
+is a delivery change and not a rule change.
 
 ---
 

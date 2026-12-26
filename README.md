@@ -1,7 +1,8 @@
 # Ugam Khetani — Portfolio
 
-Seventeen works, 21 pages. Every project is one markdown file; every image
-is a file in a folder. There is no CMS to log into and no database.
+Live at <https://ugamkhetani.com>. Eighteen works, 22 files. Every project
+is one markdown file; every image is a file in a folder. There is no CMS to
+log into and no database. Push to `main` and it republishes itself.
 
 For the full picture — architecture, decisions, and the traps that cost real
 time — see **HANDOFF.md**. This file is the day-to-day one.
@@ -41,9 +42,9 @@ rm -rf node_modules/.vite .astro && npm run dev -- --port 4323
 | Page | What it is |
 | --- | --- |
 | `/` | The whole site as one page — opening, catalogue, about, enquiry. |
-| `/work/<slug>` | One per project, five opening types. Seventeen of them. |
+| `/work/<slug>` | One per project, five opening types. Eighteen of them. |
 
-That is the whole site: **one page and seventeen work pages.** The About
+That is the whole site: **one page and eighteen work pages.** The About
 material and the enquiry are **sections of the home page** (`/#about`,
 `/#contact`), and the catalogue-as-names roll that used to live at `/contents`
 was removed on 2026-09-07 for want of use. All three were pages long enough to
@@ -171,7 +172,7 @@ Yamraj's ratio and Special Ops' first frame — were all settled on 2026-09-05
 and are recorded in HANDOFF §7. Two of them were settled by leaving them
 alone, so they are written down to stop them being raised again.
 
-All seventeen works have real stills — 128 frames, counted 2026-10-05. No
+All eighteen works have real stills — 144 frames, counted 2026-12-26. No
 stand-ins remain. Ten each for Broken Reflections, Dinshaw's, Diwali Ke Shor
 Mein and Mumbai Standard Time, down to one each for Mere Ho and Ve Maahi, which
 is why those two have no stills section.
@@ -180,12 +181,17 @@ is why those two have no stills section.
 
 ## Publishing
 
-The repository is set up for **GitHub Pages** and needs no domain to work.
+**Already done, and it runs itself.** The site is live at
+<https://ugamkhetani.com> on **GitHub Pages**, built and deployed by
+`.github/workflows/deploy.yml` on **every push to `main`**. Commit, push,
+and a few minutes later it is up. There is no other step and no second host.
 
-1. Create an empty repository on GitHub and push this one to it.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. That is all. `.github/workflows/deploy.yml` builds and publishes on every
-   push to `main`, and the first run gives you the URL.
+```
+gh run watch "$(gh run list --limit 1 --json databaseId -q '.[0].databaseId')" --exit-status
+```
+
+The one-time setup, for reference: Settings → Pages → Source → GitHub
+Actions.
 
 **No domain is hard-coded anywhere.** The workflow asks GitHub where the
 repository is published and passes the answer into the build, so a user site,
@@ -198,27 +204,28 @@ BASE_PATH=/portfolio/ npm run build
 
 Verified across 1,756 absolute URLs in the output: every one carries the base.
 
-### Adding a domain later
+### The domain
 
-Put the bare domain in `public/CNAME` (one line, no protocol), set it in
-**Settings → Pages → Custom domain**, and point DNS at GitHub — four `A`
-records for an apex domain, or a `CNAME` to `<user>.github.io` for `www`.
-Nothing in `astro.config.mjs` changes; the workflow picks the new origin up on
-the next run and canonical tags start being emitted.
+`ugamkhetani.com`, set in **Settings → Pages → Custom domain** — **not** as a
+`public/CNAME` file, which this repository does not have. HTTPS is enforced
+and the certificate covers the apex and `www`. Nothing in `astro.config.mjs`
+names it: the workflow asks GitHub for the origin on every run, which is why
+canonical and `og:` tags are correct without anything to edit.
 
 ### What is published
 
-**21 pages, and that is everything the project builds** — the home page,
-seventeen work pages and three redirect stubs for the retired `/about`,
-`/contact` and `/contents` URLs. Every page in `src/pages/` is a production
-page; there is nothing withheld from the output and no build flag to remember.
+**22 files, 1,143 in `dist` all told** — the home page, eighteen work pages
+and three redirect stubs for the retired `/about`, `/contact` and
+`/contents` URLs. Every page in `src/pages/` is a production page; there is
+nothing withheld from the output and no build flag to remember.
 
 The draft library that used to live in `src/pages/preview/` — 72 working
 drawings, excluded from the build by an integration in `astro.config.mjs` —
-was removed on 2026-10-06 when the repository was prepared for upload, and the
-integration with it. Nothing on the live site changed: the twenty-one pages
-render byte-for-byte as they did, verified by comparing both builds. The
-drafts are in history at `22fe932`:
+was removed on 2026-10-06 when the repository was prepared for upload.
+**The integration stayed**: it was taken out five days later, had to come
+back, and now reports `0 entries removed` on every build. Nothing on the
+live site changed when the folder went, verified by comparing both builds.
+The drafts are in history at `22fe932`:
 
 ```
 git show 22fe932:src/pages/preview/ab-zw12.astro
@@ -232,11 +239,11 @@ from the root so no base is needed.
 
 ### One thing to expect on the first push
 
-The repository is large: **395MB** of source stills and 34MB of originals,
-with a `.git` of **503MB** on top — remeasured 2026-10-05, and growing with
-every round of drafts. GitHub accepts it, but the first push takes a while and
-a fresh clone is slow. The CI checkout is shallow (`fetch-depth: 1`) so this only
-costs you once.
+The repository is large: **401MB** of source stills with a `.git` of
+**515MB** on top — remeasured 2026-12-26, and growing with every round of
+stills. GitHub accepts it; the largest single file is 23.8MB, well under the
+100MB limit. A fresh clone is slow. The CI checkout is shallow
+(`fetch-depth: 1`) so this only costs a human.
 
 ---
 
