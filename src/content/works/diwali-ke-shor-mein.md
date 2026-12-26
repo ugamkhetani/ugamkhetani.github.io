@@ -14,6 +14,24 @@ ratio: "16:9"
 # being the sole composer is what a single Composer credit already says.
 role: "Composer"
 awards:
+  # ADDED 2026-12-27 on Ugam's instruction, and INSERTED AT THE TOP rather
+  # than appended — the first entry in this file that breaks the append
+  # habit, and the win is the reason. The four below are selections and rank
+  # equally against each other; this one does not rank with them, so it leads.
+  # The page numbers the list 01 to 05 in file order, which makes the win 01.
+  #
+  # `star: true` is what marks a win, and this is the THIRD in the catalogue,
+  # alongside Mumbai Standard Time's First Prize and My Red Crayon's Best AI
+  # Film. It renders as an accent ★ before the honour.
+  #
+  # NO YEAR, deliberately. The festival's own name carries none, and the four
+  # selections below carry none either — a year appears in this catalogue only
+  # where the awarding body's name already has one ("Waves Film Bazaar 2025",
+  # "MIFF 2026"). ← The laurel Ugam sent shows a "26" device, so this is very
+  # likely the 2026 edition, but a logo glyph is not a stated year and it has
+  # not been written in. Say the word and it becomes "… Festival 2026".
+  - star: true
+    text: "Audience Award · River to River Florence Indian Film Festival"
   - text: "Official Selection · Indian Film Festival of Melbourne"
   - text: "Official Selection · Toulouse Indian Film Festival"
   # Added 2026-09-07, appended rather than inserted: these carry no dates and
@@ -21,9 +39,10 @@ awards:
   # to sort them by. Say the word if they should run differently.
   - text: "Official Selection · Chicago South Asian Film Festival"
   # Added 2026-11-27 on Ugam's instruction, appended for the same reason. The
-  # page numbers them 01 to 04 off this list, so a fourth needed nothing but
-  # the line. No `star`: that is reserved for wins, and the only two in the
-  # catalogue are Mumbai's First Prize and My Red Crayon's Best AI Film.
+  # page numbered them 01 to 04 off this list, so a fourth needed nothing but
+  # the line. No `star`: that is reserved for wins — there were two in the
+  # catalogue when this was written and there are three now, the Audience
+  # Award above being the third.
   - text: "Official Selection · Indian Film Festival of Perth"
 quote: "Great scores become memory."
 # REVISED 2026-11-27 on Ugam's instruction, and two words are the whole of
