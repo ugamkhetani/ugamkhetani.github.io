@@ -16,6 +16,14 @@ No CMS, no database. Pushing to `main` publishes it; §8 is the whole of that.
   forward-looking statements were brought up to date. Re-run a check before
   relying on one for the eighteenth work.
 
+  <- ONE OF THAT DAY'S OWN FIGURES WAS WRONG, CORRECTED 2026-12-27. §7 and
+    README both came out of the remeasure saying **144 frames**; there are
+    **136**, and the eight extra were `.DS_Store` files counted by a bare
+    `find`. So "remeasured today and the ones to trust" is still the right
+    reading of this file — but a figure being recent is not the same as a
+    figure being right, and the method is what decides it. The trap is in §6
+    with the command that answers it correctly.
+
 <- THE DRAFT LIBRARY IS GONE, 2026-10-06. `src/pages/preview/` held 72 working
   drawings and was excluded from the build by an integration in
   `astro.config.mjs`; both were removed when the repository was prepared for
@@ -1927,6 +1935,39 @@ for the module it names would have caught this one: `wkinfo.ts` was described
 as imported by nothing live while `index.astro` had been importing it for six
 days.
 
+**`find … | wc -l` COUNTS DOTFILES, AND `.DS_Store` IS IN EIGHT OF THE FRAME
+FOLDERS.** The frame total in §7 and in README read **144** from 2026-12-26 to
+2026-12-27 and the real figure is **136**: eight of the eighteen `frames/`
+folders hold a `.DS_Store`, and a bare `find src/media/works -path
+'*/frames/*' -type f | wc -l` counts every one of them. This is a worse trap
+than it looks, for three reasons. The number is plausible — 144 is 18 × 8 and
+this is an eighteen-work site, so it reads like something that was derived.
+The files are **gitignored**, so they are invisible to `git status`, to a
+diff, and to anyone checking the figure against the repository rather than
+against the disk. And the project sits on an iCloud-synced Desktop where
+Finder writes them continuously, so the count **drifts on its own**, without a
+commit, and a figure that was right when it was written can be wrong a week
+later with nothing in the history to explain it. **Count the extensions the
+loader globs, not the files in the folder** — `frames.ts` globs
+`{jpg,JPG,jpeg,JPEG,png,PNG,webp,WEBP,avif,AVIF}` and nothing else, so
+anything outside that list is not a frame however the folder counts it:
+
+```bash
+find src/media/works -path '*/frames/*' -type f \
+  \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | wc -l
+```
+
+**AND CROSS-CHECK A DISK COUNT AGAINST THE BUILD, which is the part that
+actually catches it.** Either count alone is a claim; the two together are a
+measurement, because they have to differ by exactly the exclusions you can
+name. Here the build renders **134** still cells against 136 on disk, and the
+difference is Mere Ho and Ve Maahi, gated out by `hasStills = images.length >
+1`. Any other difference is a real fault:
+
+```bash
+grep -o 'cut__no' dist/work/*/index.html | wc -l
+```
+
 ## 7 · State of play
 
 ### What the site is, as of now
@@ -1980,11 +2021,38 @@ every time. Both branches are in `src/scripts/frames.ts` with the
 measurements.
 
 ### Supplied and working
-**All eighteen works have real stills — 144 frames.** Counted 2026-12-26:
+**All eighteen works have real stills — 136 frames.** Recounted 2026-12-26:
 ten each for Broken Reflections, Dinshaw's, Diwali Ke Shor Mein and Mumbai
 Standard Time, down to **one each for Mere Ho and Ve Maahi**, which is why
 those two have no stills section (see §5). Every work has a markdown file and
 a media folder; 18 and 18, nothing orphaned.
+
+<- IT READ 144 UNTIL 2026-12-27, AND THE EIGHT EXTRA WERE `.DS_Store` FILES.
+  Eight of the eighteen frame folders hold one, so a bare
+  `find … -path '*/frames/*' -type f | wc -l` answers 144 where 136 images
+  exist. **Everything this section says about the distribution was right** —
+  the per-work figures, the two single-frame works, the no-stand-ins claim —
+  only the total was wrong, and only by the dotfiles. They are gitignored and
+  have never been committed. The trap is in §6; the check is to count the
+  extensions `frames.ts` actually globs:
+
+  ```bash
+  find src/media/works -path '*/frames/*' -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | wc -l
+  ```
+
+  THE BUILD IS THE SECOND OPINION, and it agreed with 136 before this was
+  corrected: work pages render **134** still cells — `cut__no` 134,
+  `cut__slot` and `cut__strip` 35 each — which is 136 less the one frame each
+  for Mere Ho and Ve Maahi, the two gated out by `hasStills`. A disk count and
+  a rendered count that differ by exactly the known exclusions is the whole
+  check.
+
+  THE OCTOBER FIGURES ABOVE IN §5 — "128 rendered against 128 on disk across
+  17 pages" and "126 after, 128 before" — ARE LEFT ALONE. They are records of
+  runs that happened on a seventeen-work site, they compare rendered against
+  disk rather than quoting a bare `find`, and renumbering them would make them
+  false. Re-run a count rather than reading one of them forward.
 
 **Every page has its own link-preview card.** A work's is built from its
 first still at build time by `scripts/ogCards.mjs`; the homepage's is the

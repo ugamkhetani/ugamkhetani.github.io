@@ -172,10 +172,21 @@ Yamraj's ratio and Special Ops' first frame — were all settled on 2026-09-05
 and are recorded in HANDOFF §7. Two of them were settled by leaving them
 alone, so they are written down to stop them being raised again.
 
-All eighteen works have real stills — 144 frames, counted 2026-12-26. No
+All eighteen works have real stills — 136 frames, recounted 2026-12-26. No
 stand-ins remain. Ten each for Broken Reflections, Dinshaw's, Diwali Ke Shor
 Mein and Mumbai Standard Time, down to one each for Mere Ho and Ve Maahi, which
 is why those two have no stills section.
+
+**This read 144 until 2026-12-27, and the eight extra were `.DS_Store` files.**
+Eight of the frame folders hold one, so a bare `find … -path '*/frames/*'`
+counts 144 where 136 images exist. They are gitignored and have never been
+committed; they only inflate the count. Count the extensions the loader
+actually globs:
+
+```bash
+find src/media/works -path '*/frames/*' -type f \
+  \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | wc -l
+```
 
 ---
 
