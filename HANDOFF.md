@@ -112,21 +112,25 @@ Paste this:
 > HANDOFF.md §6 before debugging anything; those traps are all real and most of
 > them cost hours.
 >
-> Where we left off (2026-12-26): nothing is half-applied and the working
+> Where we left off (2026-12-27): nothing is half-applied and the working
 > tree is clean. The home page, the mosaic bed, the opening and the
 > **eighteen** work pages are live at <https://ugamkhetani.com>, published
 > from `main` by GitHub Actions — I push, it deploys, there is no other step.
-> Everything applied to the home page in late September, and the three things
-> applied to the work pages on 5 October, are in §5 — each was chosen from
-> drafts and each one is measured, so please don't re-derive them.
+> The bed is **pinned**: all thirty cells are named by work and frame in
+> `src/lib/bed.ts`, so it no longer follows the score and a new work does not
+> appear in it on its own. Everything applied to the home page in late
+> September, and the three things applied to the work pages on 5 October, are
+> in §5 — each was chosen from drafts and each one is measured, so please
+> don't re-derive them.
 >
-> The last four changes, newest first: the homepage's **link preview is now a
-> screenshot of its own hero** instead of a studio photograph; on a phone the
-> **stills advance on the card in the middle of the screen** rather than on
-> its half-visible neighbour; Diwali Ke Shor Mein gained a fourth festival and
-> a rewritten description; and the mosaic bed went back to its 22 September
-> arrangement with **all thirty cells named** in `src/lib/bed.ts`, so the bed
-> no longer follows the score. Each is written up in the file it changed.
+> The last four changes, newest first: **Diwali Ke Shor Mein won the Audience
+> Award** at the River to River Florence Indian Film Festival, which leads its
+> recognition list as the catalogue's third win; the frame count in these two
+> files was corrected to **136**, the eight extra having been `.DS_Store`
+> files that a bare `find` counted; the homepage's **link preview is a
+> screenshot of its own hero** instead of a studio photograph; and on a phone
+> the **stills advance on the card in the middle of the screen** rather than
+> on its half-visible neighbour. Each is written up in the file it changed.
 >
 > **`src/pages/preview/` does not exist, and that is normal.** It gets built
 > when there are options to judge and deleted the same day, and none of it is
